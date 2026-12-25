@@ -17,7 +17,7 @@ The supplied Npro 1.1.0 JAR did not contain Java source for `NproPlugin`, `Biome
 
 - `BiomeNames.class` and `NproPlugin$ShulkerSession.class` remain unchanged from the verified 1.1.0 baseline.
 - Only the Npro enable-version string changes in the patched main class; feature logic remains binary-preserved.
-- Patched 1.2.1 `NproPlugin.class` SHA-256: `f2a26240399614c78864be6e417fe8e7be5f8cef0b57f661d56f4a8caa7ca82a`.
+- Patched 1.2.1 `NproPlugin.class` SHA-256: `586b8336d438c7015040d3dd8f91a6eb6cef481de2070dd3e2a54b3b22d521db`.
 - `plugin.yml` keeps the same commands and permissions while reporting version 1.2.1.
 - Costs and daily reward amount remain unchanged.
 
@@ -39,3 +39,20 @@ The daily reward writes a temporary file in the same directory and replaces `dat
 ## Runtime boundary
 
 The repository CI builds the release against the real Spigot 1.21.1 API. The regression harness was executed locally during this review. A real Minecraft client/server E2E session is still outside CI; no claim is made that a player login was executed on the user's live server during this review.
+
+## Repository recovery (2026-12-25)
+
+The original committed baseline archive was truncated (8,300 bytes, no ZIP central directory).
+Two separately saved original 1.1.0 JAR copies were byte-identical (22,432 bytes, SHA-256
+`0fce0e3c12a4ec400560cbcf3c8184334d9bd6b8c79077a396e2de7b07920afc`).
+The unchanged patcher reproduced the former CI-pinned NproPlugin.class SHA-256
+`f2a26240399614c78864be6e417fe8e7be5f8cef0b57f661d56f4a8caa7ca82a`.
+That establishes the baseline class identity.
+
+A second independent build failure was caused by the patcher's synthetic accessor flag:
+javac cannot resolve synthetic class-file methods from the daily-reward Java source.
+The two accessors remain package-private final; only their ACC_SYNTHETIC flags are removed.
+The old and corrected patched class differ only at two flag bytes.
+The restored release builds against the official Spigot 1.21.1 API with a Java 21 compiler.
+Both other baseline classes remained byte-identical, class major versions are 65, and ZIP integrity passed.
+The full Spigot server login test remains unverified.

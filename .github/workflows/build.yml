@@ -37,7 +37,7 @@ jobs:
           rm -rf build/verify && mkdir -p build/verify
           (cd build/verify && jar xf ../../"$JAR")
           printf '%s  %s\n' \
-            'f2a26240399614c78864be6e417fe8e7be5f8cef0b57f661d56f4a8caa7ca82a' \
+            '586b8336d438c7015040d3dd8f91a6eb6cef481de2070dd3e2a54b3b22d521db' \
             'build/verify/com/sagakenichi/npro/NproPlugin.class' | sha256sum -c -
           javap -verbose -classpath "$JAR" com.sagakenichi.npro.NproPlugin | grep 'major version: 65'
           javap -verbose -classpath "$JAR" com.sagakenichi.npro.DailyLoginRewardListener | grep 'major version: 65'

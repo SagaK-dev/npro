@@ -58,7 +58,8 @@ public final class PatchNpro {
 
         private void addDataAccessor() {
             MethodVisitor method = super.visitMethod(
-                    Opcodes.ACC_FINAL | Opcodes.ACC_SYNTHETIC,
+                    // javac does not resolve synthetic methods from class files.
+                    Opcodes.ACC_FINAL,
                     "dailyRewardData",
                     "()Lorg/bukkit/configuration/file/YamlConfiguration;",
                     null,
@@ -79,7 +80,8 @@ public final class PatchNpro {
 
         private void addDataFileAccessor() {
             MethodVisitor method = super.visitMethod(
-                    Opcodes.ACC_FINAL | Opcodes.ACC_SYNTHETIC,
+                    // javac does not resolve synthetic methods from class files.
+                    Opcodes.ACC_FINAL,
                     "dailyRewardDataFile",
                     "()Ljava/io/File;",
                     null,
